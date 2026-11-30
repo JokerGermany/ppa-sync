@@ -29,3 +29,4 @@ SchildiChat/schildi-revenge v26.11.22 26.11.22-1ppa1 2026-11-23
 storytold/lightcraft v0.22.0 0.22.0-1ppa1 2026-11-29
 storytold/filmcraft v0.21.0 0.21.0-1ppa1 2026-11-29
 storytold/soundcraft v0.21.0 0.21.0-1ppa1 2026-11-29
+storytold/pdfcraft v0.23.0 0.23.0-1ppa1 2026-11-30
