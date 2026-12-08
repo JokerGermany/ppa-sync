@@ -35,3 +35,4 @@ storytold/pdfcraft v0.23.2 0.23.2-1ppa1 2026-12-03
 storytold/photocraft v0.24.1 0.24.1-1ppa1 2026-12-06
 storytold/filmcraft v0.21.1 0.21.1-1ppa1 2026-12-07
 storytold/photocraft v0.24.2 0.24.2-1ppa1 2026-12-07
+storytold/photocraft v0.24.3 0.24.3-1ppa1 2026-12-08
