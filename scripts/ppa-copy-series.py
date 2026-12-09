@@ -57,6 +57,10 @@ sources = ppa.getPublishedSources(distro_series=src_series, status="Published")
 errors = 0
 for src in sources:
     pkg, ver = src.source_package_name, src.source_package_version
+    if f"+{a.from_series}" in ver:
+        # built from a series-specific upstream .deb (e.g. 1.4.4+noble-...): other series
+        # get their own upload, so never copy it
+        continue
     for t in targets:
         try:
             # Any publication of this exact version in the target series (also superseded/deleted)

@@ -14,7 +14,12 @@
 #   GH_TOKEN       GitHub token for the API rate limit                (optional)
 #
 # apps-ppa.txt: one app per line, fields separated by "|":
-#   owner/repo | license | asset regex | sums (required|optional)
+#   owner/repo | license | asset regex | sums (required|optional) [| options]
+# options (optional, space-separated):
+#   series=noble,resolute   upstream ships one .deb per Ubuntu series; the asset regex
+#                           contains {series}, which is replaced by the value given after
+#                           the colon (noble:ubuntu-noble) or by the series name itself.
+#                           Each series gets its own upload with version <upstream>+<series>.
 
 set -uo pipefail
 
@@ -45,15 +50,25 @@ lp_has_version() {   # $1 = source package, $2 = version; any status (Launchpad 
 failed=()
 while IFS= read -r line || [ -n "$line" ]; do
   line="${line%%#*}"; [ -z "$(trim "$line")" ] && continue
-  IFS='|' read -r repo license regex sums <<<"$line"
+  IFS='|' read -r repo license regex sums opts <<<"$line"
   repo="$(trim "$repo")"; license="$(trim "$license")"; regex="$(trim "$regex")"; sums="$(trim "${sums:-required}")"
+  opts="$(trim "${opts:-}")"; perseries=""
+  for o in $opts; do case "$o" in series=*) perseries="${o#series=}";; esac; done
+  # list of "series:token" pairs; without per-series assets every series uses the same .deb
+  pairs=""
+  if [ -n "$perseries" ]; then
+    for x in ${perseries//,/ }; do case "$x" in *:*) pairs+="$x ";; *) pairs+="$x:$x ";; esac; done
+  else
+    for x in $SERIES; do pairs+="$x: "; done
+  fi
   [ -n "$ONLY" ] && [[ "$repo" != *"$ONLY"* ]] && continue
   echo "::group::$repo"
 
   rel="$(gh_api "repos/$repo/releases?per_page=20" | jq -c '[.[] | select(.draft==false and .prerelease==false)] | first // empty')"
   if [ -z "$rel" ]; then echo "ERROR: no release / API error for $repo"; failed+=("$repo"); echo "::endgroup::"; continue; fi
   tag="$(jq -r .tag_name <<<"$rel")"
-  asset="$(jq -r --arg re "$regex" '[.assets[] | select(.name|test($re))][0] // empty | "\(.name) (\(.size/1048576|floor) MB)"' <<<"$rel")"
+  first_tok="$(cut -d: -f2 <<<"${pairs%% *}")"
+  asset="$(jq -r --arg re "${regex//\{series\}/$first_tok}" '[.assets[] | select(.name|test($re))][0] // empty | "\(.name) (\(.size/1048576|floor) MB)"' <<<"$rel")"
   hassums="$(jq -r '[.assets[].name] | index("SHA256SUMS.txt") != null' <<<"$rel")"
   echo "latest: $tag, asset: ${asset:-NONE}, SHA256SUMS.txt: $hassums"
 
@@ -61,14 +76,21 @@ while IFS= read -r line || [ -n "$line" ]; do
   if [ "$DRY_RUN" = "1" ]; then echo "DRY RUN: would upload $repo $tag"; echo "::endgroup::"; continue; fi
   if [ -z "$asset" ]; then echo "ERROR: no asset matches '$regex'"; failed+=("$repo"); echo "::endgroup::"; continue; fi
 
-  work="$BASE/$(tr / _ <<<"$repo")"; rm -rf "$work"
-  ok=1; uploaded=()
-  for s in $SERIES; do
-    # orig/ stays in $work, so further series reuse the byte-identical orig tarball;
-    # only the first series includes it in the upload.
-    inc=1; [ ${#uploaded[@]} -gt 0 ] && inc=0
-    if ! GH_REPO="$repo" ASSET_REGEX="$regex" LICENSE="$license" REQUIRE_SUMS="$([ "$sums" = optional ] && echo 0 || echo 1)" \
-         SERIES="$s" INCLUDE_ORIG="$inc" WORKDIR="$work" "$HERE/make-ppa-source.sh"; then
+  ok=1; uploaded=(); SRCVER=""
+  for pair in $pairs; do
+    s="${pair%%:*}"; tok="${pair#*:}"
+    if [ -n "$perseries" ]; then
+      # own .deb (and own orig tarball) per series
+      work="$BASE/$(tr / _ <<<"$repo")-$s"; rm -rf "$work"
+      re="${regex//\{series\}/$tok}"; suffix="+$s"; inc=1
+    else
+      # orig/ stays in $work, so further series reuse the byte-identical orig tarball;
+      # only the first series includes it in the upload.
+      work="$BASE/$(tr / _ <<<"$repo")"; [ ${#uploaded[@]} -eq 0 ] && rm -rf "$work"
+      re="$regex"; suffix=""; inc=1; [ ${#uploaded[@]} -gt 0 ] && inc=0
+    fi
+    if ! GH_REPO="$repo" ASSET_REGEX="$re" LICENSE="$license" REQUIRE_SUMS="$([ "$sums" = optional ] && echo 0 || echo 1)" \
+         SERIES="$s" INCLUDE_ORIG="$inc" UPSTREAM_SUFFIX="$suffix" WORKDIR="$work" "$HERE/make-ppa-source.sh"; then
       ok=0; break
     fi
     # shellcheck disable=SC1091
@@ -86,13 +108,14 @@ while IFS= read -r line || [ -n "$line" ]; do
     if [ "$up" != 1 ]; then ok=0; break; fi
     uploaded+=("$s")
   done
+  [ -n "$perseries" ] && rm -rf "$BASE/$(tr / _ <<<"$repo")"-*
 
   if [ "$ok" = 1 ]; then
     echo "$repo $tag ${SRCVER%~*} $(date -u +%F)" >> "$STATE_FILE"
   else
     echo "ERROR: $repo $tag failed"; failed+=("$repo")
   fi
-  rm -rf "$work"
+  rm -rf "$BASE/$(tr / _ <<<"$repo")"
   echo "::endgroup::"
 done < "$APPS_FILE"
 

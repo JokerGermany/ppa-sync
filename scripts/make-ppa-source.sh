@@ -13,9 +13,10 @@
 #   REQUIRE_SUMS  1 = fail without checksum file, 0 = warn  (default: 1)
 #   LICENSE       license line for debian/copyright         (default: MIT or Apache-2.0)
 #   DEB           local .deb instead of download            (optional, skips checksum check)
-#   SERIES        Ubuntu series                             (default: noble)
+#   SERIES        Ubuntu series, empty = no suffix (OBS)   (default: noble)
 #   PPA_REV       revision suffix                           (default: ppa1)
 #   INCLUDE_ORIG  1 = include orig tarball in upload        (default: 1)
+#   UPSTREAM_SUFFIX  appended to the upstream version (optional)
 #   WORKDIR       working directory                         (default: ./build)
 #   API_BASE      GitHub API                                (default: https://api.github.com)
 #   GH_TOKEN      optional, higher API rate limit
@@ -30,7 +31,7 @@ ASSET_REGEX="${ASSET_REGEX:--linux-x86_64\\.deb\$}"
 SUMS_NAME="${SUMS_NAME:-SHA256SUMS.txt}"
 REQUIRE_SUMS="${REQUIRE_SUMS:-1}"
 LICENSE="${LICENSE:-MIT or Apache-2.0}"
-SERIES="${SERIES:-noble}"
+SERIES="${SERIES-noble}"   # empty = no ~series suffix (OBS)
 PPA_REV="${PPA_REV:-ppa1}"
 INCLUDE_ORIG="${INCLUDE_ORIG:-1}"
 WORKDIR="${WORKDIR:-$PWD/build}"
@@ -89,8 +90,10 @@ if [ -z "$PKG" ] || [ -z "$FULLVER" ]; then die "cannot read Package/Version fro
 [ "$ARCH" = "amd64" ] || die "expected Architecture amd64, got '$ARCH'"
 UPSTREAM="${FULLVER%-*}"; UREV="${FULLVER##*-}"
 if [ "$UPSTREAM" = "$FULLVER" ]; then UREV="1"; fi
-SRCVER="${UPSTREAM}-${UREV}${PPA_REV}~${SERIES}1"
-log "package $PKG, upstream $UPSTREAM, source version $SRCVER, series $SERIES"
+# Optional suffix, e.g. "+noble" for per-series upstream builds (distinct orig tarballs)
+UPSTREAM="${UPSTREAM}${UPSTREAM_SUFFIX:-}"
+SRCVER="${UPSTREAM}-${UREV}${PPA_REV}${SERIES:+~${SERIES}1}"
+log "package $PKG, upstream $UPSTREAM, source version $SRCVER, series ${SERIES:-none}"
 
 # ---------------------------------------------------------------- payload + orig tarball
 TREE="$WORKDIR/${PKG}-${UPSTREAM}"
@@ -172,7 +175,7 @@ License: $LICENSE
 COPY
 
 cat > "$D/changelog" <<CHLOG
-$PKG ($SRCVER) $SERIES; urgency=medium
+$PKG ($SRCVER) ${SERIES:-unstable}; urgency=medium
 
   * Unofficial repackage of upstream release $UPSTREAM${TAG:+ ($TAG)}
     (binary payload of the official amd64 .deb; $SUMS_NOTE).
@@ -188,5 +191,6 @@ CHANGES="$WORKDIR/${PKG}_${SRCVER}_source.changes"
 [ -f "$CHANGES" ] || die "expected $CHANGES"
 {
   echo "PKG=$PKG"; echo "SRCVER=$SRCVER"; echo "CHANGES=$CHANGES"; echo "TAG=$TAG"
+  echo "UPSTREAM=$UPSTREAM"; echo "ORIG=$ORIG"; echo "DEB=$DEB"
 } > "$WORKDIR/result.env"
 log "done: $CHANGES"
