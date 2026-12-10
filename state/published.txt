@@ -37,3 +37,14 @@ storytold/filmcraft v0.21.1 0.21.1-1ppa1 2026-12-07
 storytold/photocraft v0.24.2 0.24.2-1ppa1 2026-12-07
 storytold/photocraft v0.24.3 0.24.3-1ppa1 2026-12-08
 storytold/photocraft v0.24.4 0.24.4-1ppa1 2026-12-09
+storytold/texturecraft v0.7.3 0.7.3-1ppa1 2026-12-10
+storytold/designcraft v0.22.0 0.22.0-1ppa1 2026-12-10
+storytold/wordcraft v0.21.0 0.21.0-1ppa1 2026-12-10
+storytold/vectorcraft v0.25.3 0.25.3-1ppa1 2026-12-10
+storytold/cadcraft v0.21.0 0.21.0-1ppa1 2026-12-10
+storytold/deckcraft v0.20.0 0.20.0-1ppa1 2026-12-10
+storytold/photocraft v0.24.5 0.24.5-1ppa1 2026-12-10
+storytold/effectcraft v0.26.0 0.26.0-1ppa1 2026-12-10
+storytold/figcraft v0.20.0 0.20.0-1ppa1 2026-12-10
+storytold/gridcraft v0.20.0 0.20.0-1ppa1 2026-12-10
+tangency-labs/solidcraft v0.60.2 0.60.2-1ppa1 2026-12-10
