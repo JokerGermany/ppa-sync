@@ -51,3 +51,4 @@ tangency-labs/solidcraft v0.60.2 0.60.2-1ppa1 2026-12-10
 storytold/photocraft v0.24.6 0.24.6-1ppa1 2026-12-11
 tangency-labs/solidcraft v0.61.0 0.61.0-1ppa1 2026-12-11
 Open-Wine-Components/umu-launcher 1.4.4 1.4.4+resolute-1ppa1 2026-12-11
+tangency-labs/solidcraft v0.62.0 0.62.0-1ppa1 2026-12-12
