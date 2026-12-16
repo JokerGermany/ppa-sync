@@ -56,3 +56,5 @@ tangency-labs/solidcraft v0.63.0 0.63.0-1ppa1 2026-12-13
 storytold/lightcraft v0.23.0 0.23.0-1ppa1 2026-12-14
 tangency-labs/solidcraft v0.64.0 0.64.0-1ppa1 2026-12-14
 tangency-labs/solidcraft v0.65.0 0.65.0-1ppa1 2026-12-15
+storytold/figcraft v0.21.0 0.21.0-1ppa1 2026-12-16
+tangency-labs/solidcraft v0.66.0 0.66.0-1ppa1 2026-12-16
