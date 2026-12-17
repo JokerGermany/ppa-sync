@@ -19,4 +19,5 @@ storytold/gridcraft          | MIT or Apache-2.0 | -linux-x86_64\.deb$ | require
 storytold/soundcraft         | MIT or Apache-2.0 | -linux-x86_64\.deb$ | required
 tangency-labs/solidcraft     | MIT or Apache-2.0 | -linux-x86_64\.deb$ | required
 SchildiChat/schildi-revenge  | GPL-3.0           | amd64\.deb$         | optional
+rustdesk/rustdesk            | AGPL-3.0-only     | x86_64\.deb$        | optional
 Open-Wine-Components/umu-launcher | GPL-3.0-only | _amd64_{series}\.deb$ | optional | series=noble:ubuntu-noble,resolute:ubuntu-resolute
