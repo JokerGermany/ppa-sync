@@ -63,3 +63,5 @@ storytold/cadcraft v0.22.1 0.22.1-1ppa1 2026-12-17
 rustdesk/rustdesk 1.5.5 1.5.5-1ppa1 2026-12-17
 storytold/texturecraft v0.7.4 0.7.4-1ppa1 2026-12-18
 tangency-labs/solidcraft v0.67.1 0.67.1-1ppa1 2026-12-18
+tangency-labs/solidcraft v0.68.0 0.68.0-1ppa1 2026-12-19
+SchildiChat/schildi-revenge v26.12.18 26.12.18-1ppa1 2026-12-19
