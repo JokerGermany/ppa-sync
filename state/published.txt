@@ -65,3 +65,4 @@ storytold/texturecraft v0.7.4 0.7.4-1ppa1 2026-12-18
 tangency-labs/solidcraft v0.67.1 0.67.1-1ppa1 2026-12-18
 tangency-labs/solidcraft v0.68.0 0.68.0-1ppa1 2026-12-19
 SchildiChat/schildi-revenge v26.12.18 26.12.18-1ppa1 2026-12-19
+storytold/designcraft v0.23.0 0.23.0-1ppa1 2026-12-20
