@@ -69,3 +69,4 @@ storytold/designcraft v0.23.0 0.23.0-1ppa1 2026-12-20
 storytold/effectcraft v0.27.0 0.27.0-1ppa1 2026-12-21
 storytold/vectorcraft v0.27.0 0.27.0-1ppa1 2026-12-22
 tangency-labs/solidcraft v0.69.1 0.69.1-1ppa1 2026-12-22
+tangency-labs/solidcraft v0.70.0 0.70.0-1ppa1 2026-12-23
