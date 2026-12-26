@@ -74,3 +74,4 @@ storytold/wordcraft v0.22.0 0.22.0-1ppa1 2026-12-24
 tangency-labs/solidcraft v0.71.0 0.71.0-1ppa1 2026-12-24
 storytold/lightcraft v0.24.0 0.24.0-1ppa1 2026-12-25
 tangency-labs/solidcraft v0.72.0 0.72.0-1ppa1 2026-12-25
+tangency-labs/solidcraft v0.73.0 0.73.0-1ppa1 2026-12-26
