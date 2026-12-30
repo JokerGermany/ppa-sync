@@ -80,3 +80,4 @@ tangency-labs/solidcraft v0.74.0 0.74.0-1ppa1 2026-12-27
 tangency-labs/solidcraft v0.75.0 0.75.0-1ppa1 2026-12-28
 storytold/photocraft v0.25.0 0.25.0-1ppa1 2026-12-29
 tangency-labs/solidcraft v0.76.0 0.76.0-1ppa1 2026-12-29
+tangency-labs/solidcraft v0.77.0 0.77.0-1ppa1 2026-12-30
