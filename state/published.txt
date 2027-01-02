@@ -83,3 +83,4 @@ tangency-labs/solidcraft v0.76.0 0.76.0-1ppa1 2026-12-29
 tangency-labs/solidcraft v0.77.0 0.77.0-1ppa1 2026-12-30
 tangency-labs/solidcraft v0.78.0 0.78.0-1ppa1 2026-12-31
 tangency-labs/solidcraft v0.79.0 0.79.0-1ppa1 2027-01-01
+tangency-labs/solidcraft v0.80.0 0.80.0-1ppa1 2027-01-02
